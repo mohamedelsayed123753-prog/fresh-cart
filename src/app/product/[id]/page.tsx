@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { getProductById } from "@/services/Products";
 import { FaStar } from "react-icons/fa";
 
-export default async function page({ params }) {
+export default async function page({ params }: { params: Promise<{ id: string }> }) {
   console.log(params);
   const myParams = await params;
   console.log("myParams", myParams);
