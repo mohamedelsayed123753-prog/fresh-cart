@@ -16,12 +16,20 @@ import logo from "@images/freshcart-logo.49f1b44d.svg fill.png";
 
 import { CiHeart } from "react-icons/ci";
 import { FaShoppingCart, FaUserCircle } from "react-icons/fa";
+import { signOut, useSession } from "next-auth/react";
 
 export default function Navbar() {
+  const session = useSession();
+  console.log("session", session);
+function handleLogout() {
+  signOut({redirect:true , callbackUrl:"/login" })
+}
   return (
     <NavigationMenu className="bg-grey-300 max-w-none justify-between">
       <div>
-        <img src={logo.src} alt="logo" />
+        <Link className="bg-transparent hover:bg-transparent " href="/">
+          <img src={logo.src} alt="logo" />
+        </Link>
       </div>
 
       <div className="w-1/2">
@@ -110,38 +118,45 @@ export default function Navbar() {
           </NavigationMenuLink>
         </NavigationMenuItem>
 
-        <NavigationMenuItem>
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link
-              className="bg-transparent hover:bg-transparent "
-              href="/login"
+        {session.data ? 
+          <NavigationMenuItem>
+            <NavigationMenuLink
+              asChild
+              className={navigationMenuTriggerStyle()}
             >
-              login
-            </Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
+              <button className="bg-black hover:!bg-black cursor-pointer me-3 text-white"onClick={handleLogout}> Logout </button>
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+         : <>
+            <NavigationMenuItem>
+              <NavigationMenuLink
+                asChild
+                className={navigationMenuTriggerStyle()}
+              >
+                <Link
+                  className="bg-transparent hover:bg-transparent "
+                  href="/login"
+                >
+                  login
+                </Link>
+              </NavigationMenuLink>
+            </NavigationMenuItem>
 
-        <NavigationMenuItem>
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link
-              className="bg-transparent hover:bg-transparent "
-              href="/signup"
-            >
-              Signup
-            </Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
-
-        <NavigationMenuItem>
-          <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-            <Link
-              className="bg-transparent hover:bg-transparent "
-              href="/logout"
-            >
-              Logout
-            </Link>
-          </NavigationMenuLink>
-        </NavigationMenuItem>
+            <NavigationMenuItem>
+              <NavigationMenuLink
+                asChild
+                className={navigationMenuTriggerStyle()}
+              >
+                <Link
+                  className="bg-transparent hover:bg-transparent "
+                  href="/signup"
+                >
+                  Signup
+                </Link>
+              </NavigationMenuLink>
+            </NavigationMenuItem>
+          </>
+        }
       </NavigationMenuList>
     </NavigationMenu>
   );

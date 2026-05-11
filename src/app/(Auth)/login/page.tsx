@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { loginDataType, loginschema } from "./login.schema";
 import { LoginAction } from "./login.action";
+import { signIn } from "next-auth/react";
 
 export default function Signup() {
   const router = useRouter()
@@ -26,23 +27,23 @@ export default function Signup() {
 
   async function  handlelogin(values : loginDataType) {
     console.log("values", values);
-    const { ok: LoginOk } = await LoginAction(values);
-    if(LoginOk) {
-      toast.success("Sign in Done" , {
-        position: "top-center" , 
-        richColors: true
-      })
-      router.push("/")
-    }
+    // const { ok: LoginOk } = await LoginAction(values);
+    // if(LoginOk) {
+    //   toast.success("Sign in Done" , {
+    //     position: "top-center" , 
+    //     richColors: true
+    //   })
+    //   router.push("/")
+    // }
 
-    else {
-      toast.error("oops sign in error" , {
-        position: "top-center",
-        richColors: true
-      })
-    }
+    // else {
+    //   toast.error("oops sign in error" , {
+    //     position: "top-center",
+    //     richColors: true
+    //   })
+    // }
 
-
+signIn("credentials" , {...values , redirect: true ,  callbackUrl:"/"})
 
 
 

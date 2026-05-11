@@ -13,7 +13,7 @@ try {
     cache : "force-cache"
    });
     const Finalres = await res.json();
-    console.log(Finalres.data);
+    // console.log(Finalres.data);
 
     return Finalres.data;
   
