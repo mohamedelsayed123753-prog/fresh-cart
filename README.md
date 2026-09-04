@@ -1,15 +1,25 @@
+# 🛒 Fresh Cart
 
-## 📸 Screenshot
-![Fresh Cart Screenshot](./screenshot.png)
+E-commerce web application built with **Next.js**, focusing on performance, SEO, and smooth user experience.
 
-## 🚀 Getting Started
+## 🚀 Live Demo
+[https://fresh-cart-demo.vercel.app](https://fresh-cart-demo.vercel.app)
 
-```bash
-# Clone the repo
-git clone https://github.com/mohamedelsayed123753-prog/fresh-cart.git
+## ✨ Features
+- 🏪 Product browsing with dynamic routing
+- 🛒 Shopping cart with state management
+- 🔐 User authentication (login / register)
+- 📱 Responsive design (mobile-first)
+- 🌐 API integration for product data & categories
+- ⚡ Optimized images and performance
 
-# Install dependencies
-npm install
+## 🛠 Tech Stack
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **Tailwind CSS v4**
+- **React Hook Form** + **Zod** (form validation)
+- **NextAuth.js** (authentication)
+- **shadcn/ui** + **Radix UI** (UI components)
+- **REST API** integration
 
-# Run dev server
-npm run dev
+## 📁 Project Structure
